@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Signup</title>
+<link rel="stylesheet" href="css/login-signup.css">
+</head>
+
+<body>
+
+
+
+<div class="main-container">
+
+  <div class="auth-container" id="authContainer">
+
+    <!-- LEFT PANEL -->
+    <div class="left-panel">
+      <h1>Welcome Back!</h1>
+      <p>Already have an account?</p>
+      <button id="loginBtn">Sign In</button>
+    </div>
+
+    <!-- RIGHT PANEL -->
+    <div class="right-panel">
+
+      <form id="signupForm">
+
+        <input type="text" id="signupName" placeholder="Full Name" required>
+        <input type="email" id="signupEmail" placeholder="Email" required>
+        <input type="password" id="signupPassword" placeholder="Password" required>
+
+        <div class="role-box">
+          <p>Select Role</p>
+
+          <div class="roles">
+            <label class="role-card">
+              <input type="radio" name="role" value="USER" checked>
+              <span>👤 User</span>
+            </label>
+
+            <label class="role-card">
+              <input type="radio" name="role" value="ADMIN">
+              <span>🛠 Admin</span>
+            </label>
+          </div>
+        </div>
+
+        <button type="submit">Signup</button>
+
+      </form>
+
+    </div>
+
+  </div>
+
+</div>
+
+<script src="js/auth.js"></script>
+
+<script>
+const container = document.getElementById("authContainer");
+const loginBtn = document.getElementById("loginBtn");
+
+loginBtn.addEventListener("click", () => {
+  container.classList.add("active");
+
+  setTimeout(() => {
+    window.location.href = "login.html";
+  }, 600);
+});
+
+document.getElementById("signupForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+  signupUser();
+});
+</script>
+
+</body>
+</html>

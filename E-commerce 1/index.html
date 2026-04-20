@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>PK FashionHub</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+
+</style>
+
+</head>
+
+<body>
+
+  <div class="stars"></div>
+
+
+<div class="brand-header">
+  <h1>PK FashionHub</h1>
+  <p class="tagline">Where Style Meets Man</p>
+</div>
+
+<div id="welcomeMessage"></div>
+
+<div class="top-bar">
+
+<div class="logo">PK</div>
+
+<input type="text" id="searchInput" placeholder="Search fashion...">
+
+<button id="addProductBtn" onclick="window.location.href='add-product.html'">
+Add Product
+</button>
+
+<div class="filters">
+<button onclick="filterCategory('All')">All</button>
+<button onclick="filterCategory('Men')">Men</button>
+<button onclick="filterCategory('Women')">Women</button>
+
+ <button onclick="window.location.href='new-arrivals.html'">New</button>
+ <button onclick="window.location.href='trending.html'">Trending</button>
+<button onclick="window.location.href='wishlist.html'">Wishlist</button>
+<button onclick="window.location.href='orders.html'">Orders</button>
+</div>
+
+<!-- AUTH AREA -->
+<div class="auth-buttons">
+
+<button id="signupBtn" onclick="window.location.href='signup.html'">
+Signup
+</button>
+
+<div id="accountMenu">
+  👤
+
+  <div id="dropdownMenu">
+    <a href="#">My Profile</a>
+    <a href="#">Orders</a>
+    <a href="#">Wishlist</a>
+    <a href="#">Settings</a>
+    <hr style="border-color: rgba(255,255,255,0.1);">
+    <a href="#" id="logoutBtn">Logout</a>
+  </div>
+</div>
+
+</div>
+
+<a href="cart.html" class="cart-link">🛒 Cart</a>
+
+</div>
+
+<div class="hero-banner">
+  <div class="hero-slides">
+    <div class="slide">
+      <img src="images/Summer vibes.png">
+      <div class="hero-content">
+        <h2>Summer Collection</h2>
+        <p>Upgrade your style with latest trends</p>
+        <button>Shop Now</button>
+      </div>
+    </div>
+
+    <div class="slide">
+      <img src="images/Mens collection.png">
+      <div class="hero-content">
+        <h2>Men's Fashion</h2>
+        <p>Premium outfits for every occasion</p>
+        <button>Explore</button>
+      </div>
+    </div>
+
+    <div class="slide">
+      <img src="images/New arrivals.png">
+      <div class="hero-content">
+        <h2>New Arrivals</h2>
+        <p>Fresh styles just dropped</p>
+        <button>View Now</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<main>
+
+   
+<!-- PRODUCT GRID -->
+<div id="productContainer" class="product-grid">
+
+<!-- SAMPLE PRODUCT CARD -->
+
+<div class="product-card">
+
+<div class="product-menu">
+
+<span class="menu-dots" onclick="toggleMenu(this)">⋮</span>
+
+<div class="menu-options">
+<button onclick="updateProduct(1)">Update</button>
+<button onclick="deleteProduct(1)">Delete</button>
+</div>
+
+</div>
+
+<img src="images/shirt.jpg" width="100%">
+
+
+</div>
+
+</div>
+
+</main>
+
+
+<p class="footer-text">
+  © 2026 PK FashionHub | Build with Java & Spring Boot code by prasanth
+</p>
+
+<script src="js/app.js"></script>
+
+<script>
+const container = document.getElementById("productContainer");
+
+/* FALL ANIMATION */
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) {
+      entry.target.style.transitionDelay = i * 0.08 + "s";
+      entry.target.classList.add("show");
+    }
+  });
+}, { threshold: 0.2 });
+
+function applyAnimation() {
+  document.querySelectorAll(".product-card").forEach(el => {
+    el.classList.add("fade-up");
+    observer.observe(el);
+  });
+}
+
+/* APPLY AFTER PRODUCTS LOAD */
+setTimeout(() => {
+  applyAnimation();
+}, 800);
+
+</script>

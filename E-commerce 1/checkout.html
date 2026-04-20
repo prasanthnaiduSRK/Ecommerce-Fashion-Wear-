@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Checkout</title>
+  <link rel="stylesheet" href="css/checkout.css">
+</head>
+
+<body>
+
+<div class="checkout-container">
+
+  <h2>THANKS FOR PLACING ORDER</h2>
+
+  <!-- Product summary -->
+  <div id="productSummary"></div>
+
+  <!-- Customer details -->
+  <h3>Customer Details</h3>
+  <input id="cname" placeholder="Full Name">
+  <input id="cphone" placeholder="Phone Number">
+  <input id="cemail" placeholder="Email">
+
+  <!-- Address -->
+  <h3>Address</h3>
+  <input id="street" placeholder="Street">
+  <input id="city" placeholder="City">
+  <input id="state" placeholder="State">
+  <input id="pincode" placeholder="Pincode">
+
+  <!-- Payment -->
+  <h3>Payment Method</h3>
+  <select id="payment">
+    <option>Cash on Delivery</option>
+    <option>UPI</option>
+    <option>Card</option>
+  </select>
+
+  <button onclick="placeOrder()">Place Order</button>
+
+</div>
+
+<script src="js/checkout.js"></script>
+
+</body>
+</html>

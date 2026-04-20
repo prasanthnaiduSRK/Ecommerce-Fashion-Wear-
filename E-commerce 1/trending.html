@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Trending Products</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<h1>🔥 Trending Now</h1>
+
+<div id="productContainer" class="product-grid"></div>
+
+<script src="js/app.js"></script>
+
+<script>
+
+fetch("http://localhost:9090/api/products")
+  .then(res => res.json())
+  .then(data => {
+
+    // 🔥 SIMPLE TRENDING LOGIC
+    let trending = data
+      .sort((a, b) => b.price - a.price)   // high price = trending (demo)
+      .slice(0, 8);                        // top 8 products
+
+    // map to your format
+    trending = trending.map(p => ({
+      id: p.id,
+      name: p.productName,
+      price: p.price,
+      category: p.category,
+      seller: p.seller,
+      description: p.description,
+      image: `http://localhost:9090/${p.imageurl}`
+    }));
+
+    renderProducts(trending);   // 🔥 reuse your function
+
+  });
+
+</script>
+
+</body>
+</html>

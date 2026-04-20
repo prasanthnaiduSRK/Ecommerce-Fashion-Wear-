@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Login</title>
+  <link rel="stylesheet" href="css/login.css">
+</head>
+
+<body>
+
+<div class="main-container">
+
+  <!-- ✅ ONLY ONE auth-container -->
+  <div class="auth-container" id="authContainer">
+
+    <!-- LEFT PANEL -->
+    <div class="left-panel">
+      <h1>Hello, New Here?</h1>
+      <p>Create an account to start shopping</p>
+
+      <!-- ✅ correct button id -->
+      <button id="signupBtn">Sign Up</button>
+    </div>
+
+    <!-- RIGHT PANEL -->
+    <div class="right-panel">
+      <h2>Login</h2>
+
+      <form id="loginForm">
+        <input type="email" id="loginEmail" placeholder="Email" required>
+        <input type="password" id="loginPassword" placeholder="Password" required>
+        <button type="submit">Login</button>
+      </form>
+
+      <p>Don't have account? <a href="signup.html">Signup</a></p>
+    </div>
+
+  </div>
+
+</div>
+
+<!-- JS -->
+<script src="js/auth.js"></script>
+
+<script>
+/* ===== SLIDE + REDIRECT FIX ===== */
+const container = document.getElementById("authContainer");
+const signupBtn = document.getElementById("signupBtn");
+
+signupBtn.addEventListener("click", () => {
+  container.classList.add("active");   // animation
+
+  setTimeout(() => {
+    window.location.href = "signup.html";  // redirect after animation
+  }, 600);
+});
+
+/* ===== LOGIN SUBMIT ===== */
+document.getElementById("loginForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+  loginUser();
+});
+</script>
+
+</body>
+</html>
